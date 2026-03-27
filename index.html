@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEFINIT × TF — 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --tf:#F97316;
+  --df:#2563EB;
+  --tf-dim:#7A3808;
+  --df-dim:#0F2D6B;
+  --bg:#07070F;
+  --card:#10101C;
+  --card2:#18182A;
+  --white:#FFFFFF;
+  --gray:#8080A0;
+  --lgray:#C0C0D8;
+  --font-display:'Bebas Neue',sans-serif;
+  --font-body:'Plus Jakarta Sans',sans-serif;
+}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--white);font-family:var(--font-body)}
+
+/* ── NAV DOTS ── */
+#nav-dots{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;transition:all .3s;border:1.5px solid rgba(255,255,255,.15)}
+.dot.active{background:var(--white);transform:scale(1.3)}
+
+/* ── SLIDE CONTAINER ── */
+#slides{width:100vw;height:100vh;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px;opacity:0;pointer-events:none;transition:opacity .6s ease,transform .6s cubic-bezier(.4,0,.2,1);transform:translateY(40px)}
+.slide.active{opacity:1;pointer-events:all;transform:translateY(0)}
+.slide.exit{opacity:0;transform:translateY(-40px)}
+
+/* ── SLIDE 0: PORTADA ── */
+#s0{background:var(--bg)}
+#s0 .bg-split{position:absolute;inset:0;display:flex}
+#s0 .bg-left{flex:1;background:linear-gradient(135deg,rgba(249,115,22,.08) 0%,transparent 70%)}
+#s0 .bg-right{flex:1;background:linear-gradient(225deg,rgba(37,99,235,.1) 0%,transparent 70%)}
+#s0 .hero{position:relative;z-index:2;text-align:center;max-width:900px}
+.badge-row{display:flex;align-items:center;justify-content:center;gap:20px;margin-bottom:36px}
+.badge-tf{width:64px;height:64px;background:var(--tf);border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:28px;letter-spacing:1px;flex-shrink:0}
+.badge-df{width:64px;height:64px;background:var(--df);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:28px;flex-shrink:0}
+.badge-x{font-family:var(--font-display);font-size:32px;color:var(--gray)}
+.hero-title{font-family:var(--font-display);font-size:clamp(52px,8vw,96px);line-height:.95;letter-spacing:2px;margin-bottom:20px}
+.hero-title span.tf{color:var(--tf)}
+.hero-title span.df{color:var(--df)}
+.hero-sub{font-size:17px;color:var(--lgray);font-weight:300;max-width:560px;margin:0 auto 40px;line-height:1.6}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 24px;border:1px solid rgba(255,255,255,.12);border-radius:100px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gray)}
+.hero-pill::before{content:'';width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,var(--tf),var(--df));animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
+.nav-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--gray);letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:8px;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* ── SLIDE HEADER ── */
+.slide-header{width:100%;max-width:960px;margin-bottom:40px}
+.slide-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gray);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.slide-label::before{content:'';width:20px;height:1.5px}
+.slide-label.tf::before{background:var(--tf)}
+.slide-label.df::before{background:var(--df)}
+.slide-label.both::before{background:linear-gradient(90deg,var(--tf),var(--df))}
+.slide-title{font-family:var(--font-display);font-size:clamp(36px,4.5vw,54px);letter-spacing:1.5px;line-height:1}
+.slide-title .accent-tf{color:var(--tf)}
+.slide-title .accent-df{color:var(--df)}
+
+/* ── SLIDE 1: IDEA EN 3 PASOS ── */
+#s1{background:var(--bg)}
+.three-steps{display:flex;gap:0;width:100%;max-width:960px;position:relative}
+.step-card{flex:1;padding:36px 28px;position:relative;cursor:default}
+.step-card::after{content:'→';position:absolute;right:-14px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--gray);z-index:2}
+.step-card:last-child::after{display:none}
+.step-num{font-family:var(--font-display);font-size:80px;line-height:1;margin-bottom:12px;opacity:.12}
+.step-icon{font-size:36px;margin-bottom:16px}
+.step-title{font-size:20px;font-weight:700;margin-bottom:8px}
+.step-desc{font-size:13px;color:var(--gray);line-height:1.6}
+.step-card.s-tf{background:linear-gradient(135deg,rgba(249,115,22,.12),rgba(249,115,22,.04));border:1px solid rgba(249,115,22,.2);border-radius:20px}
+.step-card.s-tf .step-num{color:var(--tf)}
+.step-card.s-tf .step-title{color:var(--tf)}
+.step-card.s-mid{background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);border-radius:20px;margin:0 16px}
+.step-card.s-mid .step-num{color:var(--white)}
+.step-card.s-df{background:linear-gradient(135deg,rgba(37,99,235,.12),rgba(37,99,235,.04));border:1px solid rgba(37,99,235,.2);border-radius:20px}
+.step-card.s-df .step-num{color:var(--df)}
+.step-card.s-df .step-title{color:var(--df)}
+
+.tagline-box{margin-top:28px;width:100%;max-width:960px;padding:18px 28px;background:linear-gradient(90deg,rgba(249,115,22,.08),rgba(37,99,235,.08));border-radius:12px;border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:16px}
+.tagline-box p{font-size:14px;color:var(--lgray);line-height:1.5}
+.tagline-box p strong{color:var(--white)}
+
+/* ── SLIDE 2: FLOWCHART ── */
+#s2{background:var(--bg);justify-content:flex-start;padding-top:48px}
+.flow-wrapper{width:100%;max-width:960px;flex:1;display:flex;flex-direction:column}
+.flow-container{display:flex;gap:24px;flex:1;margin-top:24px}
+.flow-col{display:flex;flex-direction:column;align-items:center;gap:0;flex:1}
+.flow-col.col-shared{flex:1.2}
+.flow-col.col-yes{flex:1}
+.flow-col.col-no{flex:1}
+
+/* nodes */
+.fnode{border-radius:14px;padding:12px 16px;text-align:center;position:relative;animation:nodeIn .5s ease both}
+@keyframes nodeIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.fnode.start{background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1.5px solid rgba(255,255,255,.2);width:100%;font-size:13px;color:var(--lgray);padding:10px 14px}
+.fnode.question{background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:2px solid rgba(255,255,255,.25);width:100%;font-size:14px;font-weight:600;padding:14px}
+.fnode.question .q-label{font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:2px;margin-bottom:4px}
+.fnode.branch-yes{background:rgba(249,115,22,.12);border:1.5px solid rgba(249,115,22,.35);width:100%}
+.fnode.branch-no{background:rgba(239,68,68,.1);border:1.5px solid rgba(239,68,68,.3);width:100%}
+.fnode.form-fields{background:rgba(249,115,22,.08);border:1.5px solid rgba(249,115,22,.2);width:100%;text-align:left}
+.fnode.form-fields .ff-title{font-size:12px;font-weight:700;color:var(--tf);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+.fnode.form-fields .ff-item{font-size:11px;color:var(--lgray);padding:4px 0;border-bottom:1px solid rgba(249,115,22,.1);display:flex;align-items:center;gap:6px}
+.fnode.form-fields .ff-item:last-child{border-bottom:none}
+.fnode.form-fields .ff-item::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--tf);flex-shrink:0}
+.fnode.result-yes{background:rgba(249,115,22,.15);border:2px solid var(--tf);width:100%;font-size:12px}
+.fnode.result-yes .r-title{font-size:13px;font-weight:700;color:var(--tf);margin-bottom:4px}
+.fnode.notfa{background:rgba(239,68,68,.08);border:1.5px solid rgba(239,68,68,.25);width:100%;font-size:12px}
+.fnode.notfa .n-title{font-size:12px;font-weight:700;color:#EF4444;margin-bottom:4px}
+.fnode.join-tf{background:linear-gradient(135deg,rgba(249,115,22,.15),rgba(37,99,235,.08));border:2px solid rgba(255,255,255,.2);width:100%;font-size:12px}
+.fnode.join-tf .j-badge{display:inline-block;background:var(--tf);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;margin-bottom:6px}
+.fnode.join-tf .j-title{font-size:13px;font-weight:700;margin-bottom:3px}
+
+.flow-arrow{width:2px;background:rgba(255,255,255,.12);margin:6px auto;flex-shrink:0;position:relative}
+.flow-arrow.tf-color{background:linear-gradient(to bottom,rgba(249,115,22,.4),rgba(249,115,22,.15))}
+.flow-arrow.red-color{background:linear-gradient(to bottom,rgba(239,68,68,.4),rgba(239,68,68,.15))}
+.flow-arrow.h16{height:16px}
+.flow-arrow.h24{height:24px}
+.flow-arrow::after{content:'▼';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);font-size:8px;color:inherit}
+.flow-arrow.tf-color::after{color:rgba(249,115,22,.6)}
+.flow-arrow.red-color::after{color:rgba(239,68,68,.6)}
+.flow-arrow::after{color:rgba(255,255,255,.25)}
+
+.branch-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;padding:2px 10px;border-radius:100px;margin:4px 0;align-self:flex-start}
+.branch-label.yes{background:rgba(249,115,22,.2);color:var(--tf)}
+.branch-label.no{background:rgba(239,68,68,.2);color:#EF4444}
+
+.col-sep{display:flex;align-items:flex-start;padding-top:148px;color:rgba(255,255,255,.1);font-size:20px}
+
+/* ── SLIDE 3: QR EN SEDES ── */
+#s3{background:var(--bg)}
+.qr-layout{display:flex;gap:28px;width:100%;max-width:960px;align-items:flex-start}
+.qr-left{flex:1.1;display:flex;flex-direction:column;gap:20px}
+.qr-right{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px}
+
+.qr-step{display:flex;align-items:flex-start;gap:16px;padding:18px;border-radius:14px;background:var(--card);border:1px solid rgba(255,255,255,.07)}
+.qr-step-num{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:18px;flex-shrink:0}
+.qr-step-num.df{background:rgba(37,99,235,.2);color:var(--df)}
+.qr-step-num.tf{background:rgba(249,115,22,.2);color:var(--tf)}
+.qr-step-body h4{font-size:13px;font-weight:700;margin-bottom:4px}
+.qr-step-body p{font-size:12px;color:var(--gray);line-height:1.5}
+
+.qr-visual{width:160px;height:160px;border-radius:16px;background:var(--card2);border:2px solid rgba(37,99,235,.3);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.qr-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;padding:16px;width:100%;height:100%}
+.qr-cell{border-radius:1px;background:rgba(255,255,255,.07)}
+.qr-cell.f{background:var(--df)}
+.qr-corner{position:absolute;border:3px solid var(--df);border-radius:4px}
+.qr-corner.tl{top:12px;left:12px;width:28px;height:28px}
+.qr-corner.tr{top:12px;right:12px;width:28px;height:28px}
+.qr-corner.bl{bottom:12px;left:12px;width:28px;height:28px}
+
+.qr-label{font-size:12px;color:var(--gray);text-align:center;line-height:1.5;max-width:180px}
+.qr-label strong{color:var(--white);display:block;margin-bottom:4px;font-size:13px}
+
+.sedes-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:200px}
+.sede-badge{font-size:10px;padding:4px 10px;border-radius:100px;background:rgba(37,99,235,.12);border:1px solid rgba(37,99,235,.25);color:var(--lgray)}
+
+.win-row{display:flex;gap:12px;margin-top:4px}
+.win-card{flex:1;padding:14px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.06)}
+.win-card .wc-brand{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.win-card .wc-brand.tf{color:var(--tf)}
+.win-card .wc-brand.df{color:var(--df)}
+.win-card p{font-size:11px;color:var(--gray);line-height:1.5}
+
+/* ── SLIDE 4: FUTURO ── */
+#s4{background:var(--bg);justify-content:flex-start;padding-top:48px}
+.future-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;width:100%;max-width:960px;margin-top:28px}
+.future-card{border-radius:16px;border:1px solid rgba(255,255,255,.08);background:var(--card);padding:22px 18px;cursor:pointer;transition:all .3s ease;position:relative;overflow:hidden}
+.future-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px 3px 0 0;opacity:0;transition:opacity .3s}
+.future-card:hover::before,.future-card.open::before{opacity:1}
+.future-card.fc1::before{background:linear-gradient(90deg,var(--tf),#F59E0B)}
+.future-card.fc2::before{background:linear-gradient(90deg,var(--df),#60A5FA)}
+.future-card.fc3::before{background:linear-gradient(90deg,#8B5CF6,#EC4899)}
+.future-card.fc4::before{background:linear-gradient(90deg,#10B981,#14B8A6)}
+.future-card.fc5::before{background:linear-gradient(90deg,#F97316,#EF4444)}
+.future-card:hover,.future-card.open{transform:translateY(-4px);border-color:rgba(255,255,255,.18);background:var(--card2)}
+.fc-icon{font-size:28px;margin-bottom:12px}
+.fc-title{font-size:13px;font-weight:700;margin-bottom:6px;color:var(--white)}
+.fc-teaser{font-size:11px;color:var(--gray);line-height:1.5}
+.fc-detail{font-size:11px;color:var(--lgray);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .4s ease,opacity .3s;opacity:0}
+.future-card.open .fc-detail{max-height:200px;opacity:1;margin-top:10px}
+.fc-tag{display:inline-block;font-size:9px;text-transform:uppercase;letter-spacing:1.5px;padding:2px 8px;border-radius:100px;margin-top:8px;font-weight:600}
+.fc-tag.tag1{background:rgba(249,115,22,.2);color:var(--tf)}
+.fc-tag.tag2{background:rgba(37,99,235,.2);color:var(--df)}
+.fc-tag.tag3{background:rgba(139,92,246,.2);color:#A78BFA}
+.fc-tag.tag4{background:rgba(16,185,129,.2);color:#34D399}
+.fc-tag.tag5{background:rgba(239,68,68,.2);color:#F87171}
+
+.future-hint{font-size:11px;color:var(--gray);text-align:center;margin-top:14px;width:100%;max-width:960px;letter-spacing:1px}
+
+/* ── SLIDE 5: CIERRE ── */
+#s5{background:var(--bg)}
+#s5 .bg-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.06) 0%,rgba(37,99,235,.06) 50%,transparent 70%);left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.close-content{position:relative;z-index:2;text-align:center;max-width:700px}
+.close-title{font-family:var(--font-display);font-size:clamp(48px,7vw,80px);line-height:.95;letter-spacing:2px;margin-bottom:24px}
+.close-sub{font-size:16px;color:var(--lgray);line-height:1.7;margin-bottom:40px;font-weight:300}
+.close-divider{display:flex;align-items:center;gap:16px;margin-bottom:40px}
+.close-divider::before,.close-divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent)}
+.close-divider span{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gray)}
+.close-row{display:flex;gap:20px;justify-content:center;align-items:center}
+.close-badge{padding:14px 28px;border-radius:14px;font-weight:600;font-size:14px}
+.close-badge.tf-b{background:rgba(249,115,22,.15);border:1.5px solid rgba(249,115,22,.4);color:var(--tf)}
+.close-badge.df-b{background:rgba(37,99,235,.15);border:1.5px solid rgba(37,99,235,.4);color:#93C5FD}
+.close-plus{font-size:24px;color:var(--gray)}
+.contact-line{margin-top:36px;font-size:12px;color:var(--gray);letter-spacing:1px}
+
+/* ── PROGRESS BAR ── */
+#progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--tf),var(--df));transition:width .5s ease;z-index:200}
+
+/* ── KEYBOARD HINT ── */
+.key-hint{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--gray)}
+kbd{display:inline-block;padding:2px 6px;border:1px solid rgba(255,255,255,.15);border-radius:4px;font-size:10px;color:var(--lgray)}
+
+/* ── ANIMATIONS ── */
+.slide.active .slide-header,.slide.active .three-steps,.slide.active .flow-wrapper,.slide.active .qr-layout,.slide.active .future-grid,.slide.active .close-content,.slide.active .tagline-box,.slide.active .win-row,.slide.active .hero,.slide.active .badge-row,.slide.active .nav-hint{animation:fadeUp .6s ease both}
+.slide.active .three-steps .step-card:nth-child(1){animation-delay:.1s}
+.slide.active .three-steps .step-card:nth-child(2){animation-delay:.2s}
+.slide.active .three-steps .step-card:nth-child(3){animation-delay:.3s}
+.slide.active .tagline-box{animation-delay:.4s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+.slide.active .fnode{animation:nodeIn .4s ease both}
+.flow-col .fnode:nth-child(1){animation-delay:.1s}
+.flow-col .fnode:nth-child(3){animation-delay:.25s}
+.flow-col .fnode:nth-child(5){animation-delay:.4s}
+.flow-col .fnode:nth-child(7){animation-delay:.55s}
+.flow-col .fnode:nth-child(9){animation-delay:.7s}
+
+.slide.active .qr-step:nth-child(1){animation:fadeUp .5s .1s ease both}
+.slide.active .qr-step:nth-child(2){animation:fadeUp .5s .2s ease both}
+.slide.active .qr-step:nth-child(3){animation:fadeUp .5s .3s ease both}
+.slide.active .qr-visual{animation:fadeUp .5s .2s ease both}
+.slide.active .sedes-badges{animation:fadeUp .5s .35s ease both}
+.slide.active .win-row{animation-delay:.5s}
+
+.slide.active .future-card:nth-child(1){animation:fadeUp .5s .1s ease both}
+.slide.active .future-card:nth-child(2){animation:fadeUp .5s .18s ease both}
+.slide.active .future-card:nth-child(3){animation:fadeUp .5s .26s ease both}
+.slide.active .future-card:nth-child(4){animation:fadeUp .5s .34s ease both}
+.slide.active .future-card:nth-child(5){animation:fadeUp .5s .42s ease both}
+
+/* background texture */
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.015) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;z-index:0}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<div id="nav-dots">
+  <div class="dot active" onclick="goTo(0)" title="Portada"></div>
+  <div class="dot" onclick="goTo(1)" title="La Idea"></div>
+  <div class="dot" onclick="goTo(2)" title="El Flujo"></div>
+  <div class="dot" onclick="goTo(3)" title="QR en Sedes"></div>
+  <div class="dot" onclick="goTo(4)" title="Visión Futuro"></div>
+  <div class="dot" onclick="goTo(5)" title="Cierre"></div>
+</div>
+
+<div id="slides">
+
+  <!-- ════════ SLIDE 0: PORTADA ════════ -->
+  <div class="slide active" id="s0">
+    <div class="bg-split">
+      <div class="bg-left"></div>
+      <div class="bg-right"></div>
+    </div>
+    <div class="hero">
+      <div class="badge-row">
+        <div class="badge-tf">TF</div>
+        <div class="badge-x">×</div>
+        <div class="badge-df">D</div>
+      </div>
+      <div class="hero-title">
+        <span class="tf">DEFINIT</span> × <span class="df">TOTAL<br>FUTBOL</span>
+      </div>
+      <p class="hero-sub">
+        Una sociedad que se juega en la cancha<br>y se cuida en el local.
+      </p>
+      <div class="hero-pill">
+        <span>Propuesta de Colaboración · 2026</span>
+      </div>
+    </div>
+    <div class="nav-hint">
+      <span class="key-hint"><kbd>→</kbd> o click para avanzar</span>
+    </div>
+  </div>
+
+  <!-- ════════ SLIDE 1: LA IDEA ════════ -->
+  <div class="slide" id="s1">
+    <div class="slide-header">
+      <div class="slide-label tf">Total Futbol Academy</div>
+      <div class="slide-title">La idea es <span class="accent-tf">simple.</span></div>
+    </div>
+    <div class="three-steps">
+      <div class="step-card s-tf">
+        <div class="step-num">01</div>
+        <div class="step-icon">📋</div>
+        <div class="step-title">Un formulario</div>
+        <div class="step-desc">Las asociadas de TF reciben el flyer por <strong style="color:var(--tf)">correo masivo</strong> o lo ven en una <strong style="color:var(--tf)">historia de IG</strong> con link directo al form. Dos canales, un solo destino.</div>
+      </div>
+      <div class="step-card s-mid">
+        <div class="step-num">02</div>
+        <div class="step-icon">✅</div>
+        <div class="step-title">TF valida</div>
+        <div class="step-desc">Confirmamos que quien completa el form es asociada activa de TF y le pasamos el lead calificado a DEFINIT.</div>
+      </div>
+      <div class="step-card s-df">
+        <div class="step-num">03</div>
+        <div class="step-icon">🎁</div>
+        <div class="step-title">DEFINIT regala</div>
+        <div class="step-desc">DEFINIT contacta directamente y coordina las 6 sesiones de axilas. Cliente warm, con intención declarada.</div>
+      </div>
+    </div>
+    <div class="tagline-box">
+      <span style="font-size:22px">💡</span>
+      <p>Instagram no es un CRM. <strong>Los datos que no se capturan, no existen.</strong> Un formulario + un correo masivo convierte la promo en leads reales — para los dos.</p>
+    </div>
+  </div>
+
+  <!-- ════════ SLIDE 2: EL FLUJO ════════ -->
+  <div class="slide" id="s2">
+    <div class="slide-header" style="margin-bottom:16px">
+      <div class="slide-label both">Flujo del Formulario</div>
+      <div class="slide-title">El <span class="accent-tf">form</span> que captura todo</div>
+    </div>
+    <div class="flow-wrapper">
+      <div class="flow-container">
+
+        <!-- COLUMNA COMPARTIDA -->
+        <div class="flow-col col-shared">
+          <div class="fnode start">📸 &nbsp;Jugadora recibe el flyer por <strong style="color:var(--tf)">correo masivo</strong> o ve la <strong style="color:var(--tf)">historia en IG</strong></div>
+          <div class="flow-arrow h16 tf-color"></div>
+          <div class="fnode start" style="background:linear-gradient(135deg,rgba(249,115,22,.1),rgba(37,99,235,.06));border-color:rgba(255,255,255,.25);font-size:11px;color:var(--lgray);display:flex;align-items:center;gap:8px;">
+            <span style="font-size:16px">📋</span>
+            <span><strong style="color:var(--white)">Abre el formulario TF × DEFINIT</strong><br><span style="color:var(--gray)">Google Forms · link directo</span></span>
+          </div>
+          <div class="flow-arrow h16 tf-color"></div>
+          <div class="fnode question">
+            <div class="q-label">Campo 1 del formulario</div>
+            ¿Sos asociada/o de Total Futbol Academy?
+          </div>
+          <div style="display:flex;gap:12px;width:100%;justify-content:space-around;margin-top:6px">
+            <div class="branch-label yes">✓ Sí</div>
+            <div class="branch-label no">✕ No</div>
+          </div>
+        </div>
+
+        <!-- SEPARADOR VISUAL -->
+        <div class="col-sep">·</div>
+
+        <!-- COLUMNA SÍ -->
+        <div class="flow-col col-yes">
+          <div style="height:60px;display:flex;align-items:flex-end;justify-content:center;width:100%;padding-bottom:4px">
+            <div class="branch-label yes" style="align-self:flex-start;margin-top:8px">✓ SÍ</div>
+          </div>
+          <div class="flow-arrow h16 tf-color"></div>
+          <div class="fnode form-fields">
+            <div class="ff-title">Completa el form</div>
+            <div class="ff-item">Nombre</div>
+            <div class="ff-item">Apellido</div>
+            <div class="ff-item">Número de WhatsApp</div>
+            <div class="ff-item">Sucursal DEFINIT (dropdown ↓ por proximidad a sede TF)</div>
+          </div>
+          <div class="flow-arrow h16 tf-color"></div>
+          <div class="fnode result-yes">
+            <div class="r-title">🎯 TF valida + envía a DEFINIT</div>
+            <div style="font-size:11px;color:var(--gray)">DEFINIT contacta y coordina el beneficio</div>
+          </div>
+          <div class="flow-arrow h16 tf-color"></div>
+          <div class="fnode" style="background:rgba(249,115,22,.2);border:2px solid var(--tf);text-align:center;border-radius:14px;padding:12px">
+            <div style="font-size:18px">🎁</div>
+            <div style="font-size:12px;font-weight:700;color:var(--tf);margin-top:4px">6 sesiones axilas · Free</div>
+          </div>
+        </div>
+
+        <!-- SEPARADOR -->
+        <div class="col-sep">·</div>
+
+        <!-- COLUMNA NO -->
+        <div class="flow-col col-no">
+          <div style="height:60px;display:flex;align-items:flex-end;justify-content:center;width:100%;padding-bottom:4px">
+            <div class="branch-label no" style="align-self:flex-start;margin-top:8px">✕ NO</div>
+          </div>
+          <div class="flow-arrow h16 red-color"></div>
+          <div class="fnode notfa">
+            <div class="n-title">🔒 Beneficio exclusivo para asociadas de TF</div>
+            <div style="color:var(--gray);font-size:11px;margin-top:4px">Para acceder necesitás ser parte de Total Futbol Academy.</div>
+          </div>
+          <div class="flow-arrow h16 red-color"></div>
+          <div class="fnode join-tf">
+            <div class="j-badge">25% OFF · Primera membresía</div>
+            <div class="j-title">Registrate en TF</div>
+            <div style="font-size:11px;color:var(--gray)">Completás el form de TF, coordinás tu clase de prueba gratuita y formalizás tu primera membresía.</div>
+          </div>
+          <div class="flow-arrow h16 tf-color"></div>
+          <div class="fnode" style="background:rgba(74,222,128,.06);border:1.5px solid rgba(74,222,128,.3);border-radius:14px;padding:10px;text-align:left">
+            <div style="font-size:11px;font-weight:700;color:#4ADE80;margin-bottom:4px">✅ Clase de prueba confirmada</div>
+            <div style="font-size:10px;color:var(--gray);line-height:1.4">Una vez regularizada tu membresía, el beneficio DEFINIT se activa y volvés al flujo principal.</div>
+          </div>
+          <div class="flow-arrow h16 tf-color"></div>
+          <div class="fnode" style="background:rgba(37,99,235,.1);border:1.5px solid rgba(37,99,235,.25);border-radius:14px;padding:10px;text-align:center">
+            <div style="font-size:11px;color:var(--lgray)">→ Vuelve al flujo principal</div>
+            <div style="font-size:10px;color:var(--gray);margin-top:3px">Nueva asociada TF + lead calificado para DEFINIT</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ SLIDE 3: QR EN SEDES ════════ -->
+  <div class="slide" id="s3">
+    <div class="slide-header">
+      <div class="slide-label df">Estrategia DEFINIT</div>
+      <div class="slide-title">QR en <span class="accent-df">sedes clave</span></div>
+    </div>
+    <div class="qr-layout">
+      <div class="qr-left">
+        <div class="qr-step">
+          <div class="qr-step-num df">1</div>
+          <div class="qr-step-body">
+            <h4>QR en sucursales DEFINIT seleccionadas</h4>
+            <p>Solo en locales cercanos a las sedes de TF. Menos impresión, más impacto. El QR lleva al form exclusivo de TF para nuevas asociadas.</p>
+          </div>
+        </div>
+        <div class="qr-step">
+          <div class="qr-step-num tf">2</div>
+          <div class="qr-step-body">
+            <h4>El form registra el origen: "vino de DEFINIT"</h4>
+            <p>El form incluye un campo <strong style="color:var(--tf)">¿Cómo conociste TF?</strong> con la opción <em>"A través de DEFINIT"</em>. TF identifica cada nuevo asociado captado por esta acción y DEFINIT puede medir el impacto de su QR.</p>
+          </div>
+        </div>
+        <div class="qr-step">
+          <div class="qr-step-num df">3</div>
+          <div class="qr-step-body">
+            <h4>Cross-leads para ambas marcas</h4>
+            <p>Las clientas de DEFINIT pasan a ser potenciales asociadas de TF. Ambas marcas crecen su base con la audiencia de la otra.</p>
+          </div>
+        </div>
+        <div class="win-row">
+          <div class="win-card">
+            <div class="wc-brand tf">TF gana</div>
+            <p>Nuevas asociadas captadas desde los locales de DEFINIT con descuento de bienvenida y origen trackeado</p>
+          </div>
+          <div class="win-card">
+            <div class="wc-brand df">DEFINIT gana</div>
+            <p>Bajo costo logístico — solo impresión de QR. Fideliza a sus clientes con contenido de valor</p>
+          </div>
+        </div>
+      </div>
+      <div class="qr-right">
+        <div class="qr-visual">
+          <!-- decorative QR-like pattern -->
+          <div class="qr-corner tl"></div>
+          <div class="qr-corner tr"></div>
+          <div class="qr-corner bl"></div>
+          <div class="qr-grid" id="qrGrid"></div>
+        </div>
+        <div class="qr-label">
+          <strong>QR exclusivo TF × DEFINIT</strong>
+          Lleva al form de nuevas socias con 25% OFF
+        </div>
+        <div style="font-size:11px;color:var(--gray);text-align:center;margin-top:4px;text-transform:uppercase;letter-spacing:1px">Sedes prioritarias</div>
+        <div class="sedes-badges">
+          <span class="sede-badge">Pilar</span>
+          <span class="sede-badge">Nordelta</span>
+          <span class="sede-badge">San Isidro</span>
+          <span class="sede-badge">Martínez</span>
+          <span class="sede-badge">Palermo</span>
+          <span class="sede-badge">Belgrano</span>
+          <span class="sede-badge">Núñez</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ SLIDE 4: VISIÓN FUTURO ════════ -->
+  <div class="slide" id="s4">
+    <div class="slide-header">
+      <div class="slide-label both">Si esta primera jugada funciona...</div>
+      <div class="slide-title">Qué podría venir <span class="accent-tf">después</span></div>
+    </div>
+    <div class="future-grid">
+
+      <div class="future-card fc1" onclick="toggleCard(this)">
+        <div class="fc-icon">⚽</div>
+        <div class="fc-title">Torneo Relámpago</div>
+        <div class="fc-teaser">DEFINIT como sponsor de premios en un torneo TF</div>
+        <div class="fc-detail">Torneo femenino o mixto con premios DEFINIT. Los hombres pueden donar el premio a amigas, parejas o familiares. Un "Torneo DEFINIT auspiciado por TF" o viceversa.</div>
+        <div class="fc-tag tag1">Alta visibilidad</div>
+      </div>
+
+      <div class="future-card fc2" onclick="toggleCard(this)">
+        <div class="fc-icon">🏃‍♀️</div>
+        <div class="fc-title">Día de Experiencia TF</div>
+        <div class="fc-teaser">DEFINIT invita a su equipo o clientes VIP a entrenar gratis</div>
+        <div class="fc-detail">Un día de entrenamiento en las sedes TF para el equipo o los clientes más fieles de DEFINIT. Sin costo. Alta fidelización para DEFINIT, nueva audiencia en cancha para TF.</div>
+        <div class="fc-tag tag2">Fidelización</div>
+      </div>
+
+      <div class="future-card fc3" onclick="toggleCard(this)">
+        <div class="fc-icon">🎬</div>
+        <div class="fc-title">Contenido Co-branded</div>
+        <div class="fc-teaser">Influencers y narrativa compartida entre ambas marcas</div>
+        <div class="fc-detail">Una chica que se prepara antes de entrenar con TF, gracias a DEFINIT. Contenido auténtico, colaborativo, que muestra el "día completo" — del local a la cancha. Potencia a ambos en IG.</div>
+        <div class="fc-tag tag3">Alcance orgánico</div>
+      </div>
+
+      <div class="future-card fc4" onclick="toggleCard(this)">
+        <div class="fc-icon">💚</div>
+        <div class="fc-title">Membresía FIT</div>
+        <div class="fc-teaser">Pack bienestar: entrenamiento + depilación en un combo</div>
+        <div class="fc-detail">Descuentos fijos cruzados para miembros de ambas marcas. Pack bienestar mensual que une depilación y rendimiento. El lifestyle completo en una membresía.</div>
+        <div class="fc-tag tag4">Recurrente</div>
+      </div>
+
+      <div class="future-card fc5" onclick="toggleCard(this)">
+        <div class="fc-icon">🏆</div>
+        <div class="fc-title">Sorteos y Retos</div>
+        <div class="fc-teaser">Dinámicas de engagement que amplifican ambas comunidades</div>
+        <div class="fc-detail">Retos en IG donde participar implica seguir a ambas cuentas. Sorteos de packs combinados (sesiones + entrenamientos). Viralidad orgánica con audiencia deportiva.</div>
+        <div class="fc-tag tag5">Viralidad</div>
+      </div>
+
+    </div>
+    <div class="future-hint">Click en cada card para ver el detalle · Esto es el horizonte si arrancamos bien</div>
+  </div>
+
+  <!-- ════════ SLIDE 5: CIERRE ════════ -->
+  <div class="slide" id="s5">
+    <div class="bg-glow"></div>
+    <div class="close-content">
+      <div class="close-title">
+        Arranquemos<br>con <span style="color:var(--tf)">lo simple.</span>
+      </div>
+      <p class="close-sub">
+        Un formulario. Una historia. Dos marcas que crecen juntas.<br>
+        El resto viene solo si lo hacemos bien.
+      </p>
+      <div class="close-divider"><span>el equipo</span></div>
+      <div class="close-row">
+        <div class="close-badge tf-b">
+          <div style="font-size:11px;font-weight:300;margin-bottom:2px;opacity:.8">Total Futbol Academy</div>
+          <div>Tomás Barletta</div>
+          <div style="font-size:12px;font-weight:300;margin-top:2px;opacity:.7">+54 11 5614-3633</div>
+        </div>
+        <div class="close-plus">+</div>
+        <div class="close-badge df-b">
+          <div style="font-size:11px;font-weight:300;margin-bottom:2px;opacity:.8">Total Futbol Academy</div>
+          <div>Lucas Páez</div>
+          <div style="font-size:12px;font-weight:300;margin-top:2px;opacity:.7">+54 11 6355-6376</div>
+        </div>
+      </div>
+      <div class="contact-line" style="margin-top:24px">@totalfutbolacademy_ &nbsp;·&nbsp; @definit_ar</div>
+    </div>
+  </div>
+
+</div><!-- /slides -->
+
+<script>
+// ── QR decorative grid ──
+(function(){
+  const grid = document.getElementById('qrGrid');
+  const pattern = [
+    1,1,1,1,0,1,0,1,
+    1,0,0,1,1,0,1,0,
+    1,0,0,1,0,1,1,1,
+    1,1,1,1,0,0,1,0,
+    0,1,0,0,1,1,0,1,
+    1,0,1,1,0,1,1,0,
+    0,1,1,0,1,0,1,1,
+    1,0,0,1,1,1,0,1,
+  ];
+  pattern.forEach(v => {
+    const c = document.createElement('div');
+    c.className = 'qr-cell' + (v ? ' f' : '');
+    grid.appendChild(c);
+  });
+})();
+
+// ── Slide navigation ──
+let current = 0;
+const total = 6;
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.dot');
+const progress = document.getElementById('progress');
+
+function goTo(n) {
+  if (n < 0 || n >= total || n === current) return;
+  slides[current].classList.remove('active');
+  slides[current].classList.add('exit');
+  const prev = current;
+  current = n;
+  setTimeout(() => slides[prev].classList.remove('exit'), 600);
+  slides[current].classList.add('active');
+  dots.forEach((d,i) => d.classList.toggle('active', i === current));
+  progress.style.width = ((current / (total - 1)) * 100) + '%';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') goTo(current + 1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goTo(current - 1);
+});
+
+// swipe
+let touchStartX = 0, touchStartY = 0;
+document.addEventListener('touchstart', e => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, {passive:true});
+document.addEventListener('touchend', e => {
+  const dx = touchStartX - e.changedTouches[0].clientX;
+  const dy = touchStartY - e.changedTouches[0].clientY;
+  if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+    if (dx > 0) goTo(current + 1); else goTo(current - 1);
+  }
+}, {passive:true});
+
+// click right half to advance
+document.getElementById('slides').addEventListener('click', e => {
+  if (e.target.closest('.future-card') || e.target.closest('#nav-dots') || e.target.closest('.dot')) return;
+  const x = e.clientX;
+  if (x > window.innerWidth * 0.65) goTo(current + 1);
+  else if (x < window.innerWidth * 0.35) goTo(current - 1);
+});
+
+// ── Future cards toggle ──
+function toggleCard(el) {
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.future-card').forEach(c => c.classList.remove('open'));
+  if (!isOpen) el.classList.add('open');
+}
+
+// init progress
+progress.style.width = '0%';
+</script>
+</body>
+</html>
